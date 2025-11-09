@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mongo DB Crud Basics</title>
+</head>
+<body>
+    
+    <h1>Mongo DB Crud Basics</h1>
+    {{message}}
+
+    {{#if edit_id}}
+        <br>
+        <br>
+
+        <h3>Edit</h3>
+
+        <form method ="post" action = "/update_book/{{edit_id}}">
+            <label for = "">Title</label>
+            <input type="text" name = "title" value="{{edit_book.title}}">
+            <label for = "">Author</label>
+            <input type = "text" name = "author" value="{{edit_book.author}}">
+            <button type = "submit">Edit</button>
+        </form>
+
+        <br>
+        <br>
+    {{else}}
+        <br>
+        <br>
+
+        <h3>Create</h3>
+
+        <form method ="post" action = "/store_book">
+            <label for = "">Title</label>
+            <input type="text" name = "title">
+            <label for = "">Author</label>
+            <input type = "text" name = "author">
+            <button type = "submit">Insert</button>
+        </form>
+
+        <br>
+        <br>
+    {{/if}}
+
+    <ul>
+        {{#each books}}
+        <li>{{this.title}} - {{this.author}} 
+            <a href="/?edit_id={{this._id}}">Edit</a>
+            <form method="get" action="/delete_book/{{this._id}}">
+                <button type = "submit">Delete</button>
+            </form>
+        </li>
+        {{/each}}
+    </ul>
+
+</body>
+</html>
